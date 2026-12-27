@@ -190,7 +190,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     submitGuess: 'Submit guess',
     clearSearch: 'Clear search',
 
-    hint1: 'Hint 1',
+    hint1: 'Hint',
     hint2: 'Hint 2',
     affiliationLabel: 'Affiliation',
     startsWithLabel: 'Starts With',
@@ -366,7 +366,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     submitGuess: 'Enviar palpite',
     clearSearch: 'Limpar busca',
 
-    hint1: 'Dica 1',
+    hint1: 'Dica',
     hint2: 'Dica 2',
     affiliationLabel: 'Afiliação',
     startsWithLabel: 'Começa com',

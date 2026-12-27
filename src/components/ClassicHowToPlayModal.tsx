@@ -137,11 +137,9 @@ export function ClassicHowToPlayModal({
           {lang === 'pt' ? (
             <>
               <p>
-                <span className="text-[#C8A97E]">Dicas:</span> pistas opcionais
-                liberam após{' '}
+                <span className="text-[#C8A97E]">Dica:</span> pista opcional de{' '}
+                <span className="text-stone-200">Afiliação</span> libera após{' '}
                 <span className="font-mono font-medium text-stone-100">4</span>{' '}
-                e{' '}
-                <span className="font-mono font-medium text-stone-100">7</span>{' '}
                 erros.
               </p>
               <p>
@@ -157,11 +155,10 @@ export function ClassicHowToPlayModal({
           ) : (
             <>
               <p>
-                <span className="text-[#C8A97E]">Hints:</span> optional clues
-                unlock after{' '}
+                <span className="text-[#C8A97E]">Hint:</span> optional{' '}
+                <span className="text-stone-200">Affiliation</span> clue unlocks
+                after{' '}
                 <span className="font-mono font-medium text-stone-100">4</span>{' '}
-                and{' '}
-                <span className="font-mono font-medium text-stone-100">7</span>{' '}
                 wrong guesses.
               </p>
               <p>

@@ -82,23 +82,17 @@ export function QuoteHowToPlayModal({
         <div className="border-t border-[#C8A97E]/12 pt-4 text-xs leading-relaxed text-stone-400">
           {lang === 'pt' ? (
             <p>
-              <span className="text-[#C8A97E]">Dicas:</span> após{' '}
+              <span className="text-[#C8A97E]">Dica:</span> após{' '}
               <span className="font-mono font-medium text-stone-100">2</span>{' '}
               erros libera a <span className="text-stone-200">Obra</span>{' '}
-              (filme/série); após{' '}
-              <span className="font-mono font-medium text-stone-100">4</span>{' '}
-              erros libera o{' '}
-              <span className="text-stone-200">Contexto da Cena</span>.
+              (filme/série).
             </p>
           ) : (
             <p>
-              <span className="text-[#C8A97E]">Hints:</span> after{' '}
+              <span className="text-[#C8A97E]">Hint:</span> after{' '}
               <span className="font-mono font-medium text-stone-100">2</span>{' '}
               misses unlock the <span className="text-stone-200">Source</span>{' '}
-              (film/series); after{' '}
-              <span className="font-mono font-medium text-stone-100">4</span>{' '}
-              misses unlock the{' '}
-              <span className="text-stone-200">Scene Context</span>.
+              (film/series).
             </p>
           )}
         </div>

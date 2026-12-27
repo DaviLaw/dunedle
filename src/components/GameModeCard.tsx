@@ -78,6 +78,52 @@ function ModeIcon({ id }: { id: GameModeId }) {
   }
 }
 
+/**
+ * Lightweight inline SVG topographic dune contours positioned on the right half
+ * of each mode card, fading cleanly before the text via CSS mask-image.
+ */
+function DuneTopography({ variant }: { variant: GameModeId }) {
+  const shiftY = variant === 'classic' ? 0 : variant === 'quote' ? -14 : 12;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="dune-topo-mask pointer-events-none absolute top-0 right-0 bottom-0 z-[2] w-[58%] overflow-hidden select-none"
+    >
+      <svg
+        viewBox="0 0 240 110"
+        preserveAspectRatio="xMaxYMid slice"
+        className="h-full w-full opacity-[0.14] transition-opacity duration-150 group-hover:opacity-[0.24]"
+        fill="none"
+        stroke="#C8A97E"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      >
+        <g transform={`translate(0 ${shiftY})`}>
+          {/* Left sweeping dune ridge */}
+          <path d="M18 122C42 98 72 90 92 70C114 48 112 18 134 -8" />
+          <path d="M34 124C56 102 82 94 102 76C124 56 124 26 148 -6" />
+          <path d="M50 126C72 106 94 98 112 82C134 62 138 34 162 -4" />
+          <path d="M68 128C88 110 108 102 126 88C146 70 152 44 176 2" />
+          <path d="M88 128C106 112 124 106 142 92C160 76 168 54 190 10" />
+
+          {/* Nested hilltop contour rings on the right edge */}
+          <path d="M110 126C128 112 146 106 164 94C182 82 188 60 206 20C214 4 228 -4 246 -6" />
+          <path d="M132 126C150 114 166 108 182 96C198 84 206 66 220 32C228 14 238 6 250 4" />
+          <path d="M154 126C170 116 184 110 198 98C212 86 222 70 234 42C240 28 246 22 252 20" />
+          <path d="M176 126C190 118 202 112 214 102C226 92 236 78 248 56" />
+          <path d="M198 126C210 120 220 114 230 106C238 100 245 90 252 78" />
+
+          {/* Upper-left secondary ridge echo */}
+          <path d="M56 -8C72 12 88 22 92 40C96 58 76 74 52 84C34 92 18 100 4 114" />
+          <path d="M76 -10C90 8 102 20 104 38C106 54 88 68 68 78" />
+          <path d="M96 -10C108 6 116 16 116 32" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export function GameModeCard({
   mode,
   isSelected,
@@ -107,20 +153,23 @@ export function GameModeCard({
       aria-label={`${localizedTitle}${
         isSolved ? ` — ${t.solvedBadge}` : ''
       } — ${localizedDescription}`}
-      className={`group flex min-h-[88px] w-full cursor-pointer items-center gap-4 rounded-[3px] border bg-[#12100e]/85 px-5 py-4 text-left backdrop-blur-sm transition-all duration-200 hover:border-[#C8A97E]/55 hover:bg-[#171411]/92 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]/70 sm:min-h-[92px] ${
-        isSelected ? 'border-[#C8A97E]/60' : 'border-[#C8A97E]/25'
+      className={`dune-mode-card group flex min-h-[92px] w-full cursor-pointer items-center gap-4 rounded-[4px] border-[3px] px-5 py-4 text-left transition-all duration-150 hover:border-[#6B533B] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]/70 sm:min-h-[96px] ${
+        isSelected ? 'border-[#6B533B]' : 'border-[#3B2E22]'
       }`}
     >
-      {/* Left: enlarged loose fine-stroke sand-gold icon */}
-      <div className="flex w-12 shrink-0 items-center justify-center sm:w-13">
+      {/* Topographic Arrakis dune contours fading cleanly on the right */}
+      <DuneTopography variant={mode.id} />
+
+      {/* Left: loose fine-stroke sand-gold icon */}
+      <div className="relative z-10 flex w-12 shrink-0 items-center justify-center sm:w-13">
         <ModeIcon id={mode.id} />
       </div>
 
-      {/* Center: larger uppercase title + discreet spice-blue check when solved + concise description */}
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
+      {/* Center: enlarged uppercase title + discreet spice-blue check when solved + concise description */}
+      <div className="relative z-10 min-w-0 flex-1">
+        <div className="flex items-center gap-2.5">
           <h2
-            className="text-[16px] font-semibold tracking-[0.16em] text-[#FBE8C2] uppercase transition-colors duration-200 group-hover:text-white sm:text-[17px]"
+            className="text-[18px] font-semibold tracking-[0.16em] text-[#F5E6D3] uppercase transition-colors duration-150 group-hover:text-white sm:text-[20px]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {localizedTitle}
@@ -129,18 +178,18 @@ export function GameModeCard({
           {isSolved ? (
             <CheckCircle2
               aria-label={t.solvedBadge}
-              className="h-[18px] w-[18px] shrink-0 text-[#38BDF8]"
+              className="h-[19px] w-[19px] shrink-0 text-[#38BDF8]"
             />
           ) : null}
         </div>
 
-        <p className="mt-1 text-pretty text-[12px] leading-snug text-[#C8A97E]/75 transition-colors duration-200 group-hover:text-[#E2C08D]/90 sm:text-[12.5px]">
+        <p className="mt-1 text-pretty text-[12.5px] leading-snug text-[#C8A97E]/75 transition-colors duration-150 group-hover:text-[#E2C08D]/90 sm:text-[13px]">
           {localizedDescription}
         </p>
       </div>
 
-      {/* Right: fine arrow → vertically centered */}
-      <div className="flex shrink-0 items-center justify-center pl-1 text-[#C8A97E]/65 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#FBE8C2]">
+      {/* Right: fine arrow → shifts 3px right on hover */}
+      <div className="relative z-10 flex shrink-0 items-center justify-center pl-1 text-[#C8A97E]/65 transition-all duration-150 group-hover:translate-x-[3px] group-hover:text-[#F5E6D3]">
         <ArrowRight className="h-4.5 w-4.5 stroke-[1.6]" />
       </div>
     </button>

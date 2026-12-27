@@ -44,10 +44,8 @@ export function PortraitView({
     guessedIdSet,
     latestGuessId,
     hint1Revealed,
-    hint2Revealed,
     submitGuess,
     toggleHint1,
-    toggleHint2,
   } = usePortraitGame(onRecordWin);
 
   const currentResolution = getPortraitResolution(wrongGuessesCount);
@@ -101,9 +99,7 @@ export function PortraitView({
               wrongGuessesCount={wrongGuessesCount}
               won={won}
               hint1Revealed={hint1Revealed}
-              hint2Revealed={hint2Revealed}
               onToggleHint1={toggleHint1}
-              onToggleHint2={toggleHint2}
             />
           </>
         )}

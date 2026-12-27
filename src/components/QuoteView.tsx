@@ -43,10 +43,8 @@ export function QuoteView({
     guessedIdSet,
     latestGuessId,
     hint1Revealed,
-    hint2Revealed,
     submitGuess,
     toggleHint1,
-    toggleHint2,
   } = useQuoteGame(onRecordWin);
 
   const displayedQuote = lang === 'pt' ? dailyQuote.quotePt : dailyQuote.quote;
@@ -110,9 +108,7 @@ export function QuoteView({
               wrongGuessesCount={wrongGuessesCount}
               won={won}
               hint1Revealed={hint1Revealed}
-              hint2Revealed={hint2Revealed}
               onToggleHint1={toggleHint1}
-              onToggleHint2={toggleHint2}
             />
           </>
         )}

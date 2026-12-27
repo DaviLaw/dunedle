@@ -99,7 +99,7 @@ export function ClassicHeader({
               type="button"
               onClick={() => onSelectMode(tab.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`cursor-pointer border-b-[1.5px] px-1.5 pb-1.5 text-xs font-medium tracking-[0.2em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4A359]/70 ${
+              className={`cursor-pointer border-b-[1.5px] px-1.5 pb-1.5 text-[13px] font-medium tracking-[0.2em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4A359]/70 sm:text-[14px] ${
                 isActive
                   ? 'border-[#D4A359] text-[#F5E6D3]'
                   : 'border-transparent text-[#C8A97E]/55 hover:text-[#C8A97E]'

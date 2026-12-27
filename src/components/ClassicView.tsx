@@ -42,10 +42,8 @@ export function ClassicView({
     guessedIdSet,
     latestGuessId,
     hint1Revealed,
-    hint2Revealed,
     submitGuess,
     revealHint1,
-    revealHint2,
   } = useClassicGame(onRecordWin);
 
   return (
@@ -89,9 +87,7 @@ export function ClassicView({
               wrongGuessesCount={wrongGuessesCount}
               won={won}
               hint1Revealed={hint1Revealed}
-              hint2Revealed={hint2Revealed}
               onRevealHint1={revealHint1}
-              onRevealHint2={revealHint2}
             />
           </>
         )}

@@ -86,23 +86,17 @@ export function PortraitHowToPlayModal({
         <div className="border-t border-[#C8A97E]/12 pt-4 text-xs leading-relaxed text-stone-400">
           {lang === 'pt' ? (
             <p>
-              <span className="text-[#C8A97E]">Dicas:</span> após{' '}
+              <span className="text-[#C8A97E]">Dica:</span> após{' '}
               <span className="font-mono font-medium text-stone-100">5</span>{' '}
               erros libera{' '}
-              <span className="text-stone-200">Casa / Afiliação</span>; após{' '}
-              <span className="font-mono font-medium text-stone-100">8</span>{' '}
-              erros libera{' '}
-              <span className="text-stone-200">Papel &amp; Estreia</span>.
+              <span className="text-stone-200">Casa / Afiliação</span>.
             </p>
           ) : (
             <p>
-              <span className="text-[#C8A97E]">Hints:</span> after{' '}
+              <span className="text-[#C8A97E]">Hint:</span> after{' '}
               <span className="font-mono font-medium text-stone-100">5</span>{' '}
               misses unlock{' '}
-              <span className="text-stone-200">House / Affiliation</span>; after{' '}
-              <span className="font-mono font-medium text-stone-100">8</span>{' '}
-              misses unlock{' '}
-              <span className="text-stone-200">Role &amp; Debut</span>.
+              <span className="text-stone-200">House / Affiliation</span>.
             </p>
           )}
         </div>
