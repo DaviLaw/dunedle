@@ -1,0 +1,18 @@
+# Dependencies & build
+node_modules/
+dist/
+*.local
+
+# Local image curation scratch folders & scripts
+imagens_selecao/
+imagens_aprovadas/
+imagens_novas_aprovadas/
+Novas imagens/
+personas dune/
+baixar_imagens_duna.py
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
