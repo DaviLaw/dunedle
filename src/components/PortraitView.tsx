@@ -1,5 +1,4 @@
 import { Check, X } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
 import { ClassicHeader } from './ClassicHeader';
 import { PixelatedPortraitCanvas } from './PixelatedPortraitCanvas';
 import { CharacterSearch } from './CharacterSearch';
@@ -29,7 +28,6 @@ export function PortraitView({
   onSelectMode,
   onRecordWin,
 }: PortraitViewProps) {
-  const { t } = useLanguage();
   const {
     target,
     won,
@@ -98,23 +96,11 @@ export function PortraitView({
         )}
 
         {/* Guess History List (newest first) */}
-        <section
-          aria-label="Portrait guesses"
-          className="mx-auto w-full max-w-[360px]"
-        >
-          {guessesNewestFirst.length === 0 ? (
-            <div className="rounded-[2px] border border-[#E2C08D]/18 bg-[#0C0907]/75 px-5 py-5 text-center backdrop-blur-md">
-              <p
-                className="text-xs font-semibold tracking-[0.18em] text-[#E2C08D]/80 uppercase"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {t.portraitAwaitingTitle}
-              </p>
-              <p className="mt-1.5 text-xs text-[#E2C08D]/65">
-                {t.portraitAwaitingDesc}
-              </p>
-            </div>
-          ) : (
+        {guessesNewestFirst.length > 0 ? (
+          <section
+            aria-label="Portrait guesses"
+            className="mx-auto w-full max-w-[360px]"
+          >
             <div className="space-y-2">
               {guessesNewestFirst.map((character) => {
                 const isCorrect = character.id === target.id;
@@ -154,8 +140,8 @@ export function PortraitView({
                 );
               })}
             </div>
-          )}
-        </section>
+          </section>
+        ) : null}
       </main>
     </div>
   );

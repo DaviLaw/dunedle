@@ -107,23 +107,11 @@ export function QuoteView({
         )}
 
         {/* Guess History List (newest first) */}
-        <section
-          aria-label="Quote guesses"
-          className="mx-auto w-full max-w-[360px]"
-        >
-          {guessesNewestFirst.length === 0 ? (
-            <div className="rounded-[3px] border border-[#E2C08D]/18 bg-[#0C0907]/75 px-5 py-5 text-center backdrop-blur-md">
-              <p
-                className="text-xs font-semibold tracking-[0.18em] text-[#E2C08D]/80 uppercase"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {t.quoteAwaitingTitle}
-              </p>
-              <p className="mt-1.5 text-xs text-[#E2C08D]/65">
-                {t.quoteAwaitingDesc}
-              </p>
-            </div>
-          ) : (
+        {guessesNewestFirst.length > 0 ? (
+          <section
+            aria-label="Quote guesses"
+            className="mx-auto w-full max-w-[360px]"
+          >
             <div className="space-y-2">
               {guessesNewestFirst.map((character) => {
                 const isCorrect = character.id === speaker.id;
@@ -163,8 +151,8 @@ export function QuoteView({
                 );
               })}
             </div>
-          )}
-        </section>
+          </section>
+        ) : null}
       </main>
     </div>
   );

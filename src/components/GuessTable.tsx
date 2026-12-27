@@ -75,19 +75,7 @@ export function GuessTable({
   ];
 
   if (evaluations.length === 0) {
-    return (
-      <div className="mx-auto w-full max-w-lg rounded-[3px] border border-[#E2C08D]/20 bg-[#0C0907]/75 px-5 py-6 text-center backdrop-blur-md">
-        <p
-          className="text-xs font-semibold tracking-[0.2em] text-[#E2C08D]/80 uppercase"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          {t.awaitingFirstGuess}
-        </p>
-        <p className="mt-1.5 text-[13px] text-[#E2C08D]/65">
-          {t.awaitingClassicDesc}
-        </p>
-      </div>
-    );
+    return null;
   }
 
   return (

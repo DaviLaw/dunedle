@@ -33,6 +33,14 @@ const DUST_PARTICLES: ParticleSpec[] = [
   { id: 17, left: '86%', top: '42%', size: 1.8, dx: '28px', dy: '-50px', dur: '10.8s', delay: '-6.2s', opacity: 0.31 },
   { id: 18, left: '94%', top: '68%', size: 2.0, dx: '22px', dy: '-64px', dur: '9.3s', delay: '-4.9s', opacity: 0.39 },
   { id: 19, left: '34%', top: '28%', size: 1.5, dx: '38px', dy: '-36px', dur: '12.2s', delay: '-8.1s', opacity: 0.29 },
+  { id: 20, left: '16%', top: '86%', size: 2.1, dx: '34px', dy: '-76px', dur: '8.7s', delay: '-1.6s', opacity: 0.42 },
+  { id: 21, left: '41%', top: '60%', size: 1.7, dx: '46px', dy: '-56px', dur: '10.6s', delay: '-6.8s', opacity: 0.35 },
+  { id: 22, left: '57%', top: '36%', size: 1.5, dx: '40px', dy: '-42px', dur: '12.0s', delay: '-2.9s', opacity: 0.3 },
+  { id: 23, left: '72%', top: '66%', size: 1.9, dx: '30px', dy: '-62px', dur: '9.4s', delay: '-5.2s', opacity: 0.38 },
+  { id: 24, left: '22%', top: '44%', size: 1.6, dx: '44px', dy: '-48px', dur: '11.2s', delay: '-7.4s', opacity: 0.32 },
+  { id: 25, left: '80%', top: '84%', size: 2.2, dx: '28px', dy: '-74px', dur: '8.3s', delay: '-3.3s', opacity: 0.44 },
+  { id: 26, left: '49%', top: '24%', size: 1.5, dx: '36px', dy: '-34px', dur: '12.4s', delay: '-4.4s', opacity: 0.27 },
+  { id: 27, left: '66%', top: '92%', size: 2.0, dx: '32px', dy: '-80px', dur: '9.0s', delay: '-0.6s', opacity: 0.41 },
 ];
 
 export function ArrakisBackdrop() {
