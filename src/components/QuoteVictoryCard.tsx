@@ -14,6 +14,7 @@ interface QuoteVictoryCardProps {
   cycleNumber: number;
   tries: number;
   countdown: string;
+  solveRank?: number | null;
   guessesChronological: DuneCharacter[];
   onPlayOtherMode: (modeId: Exclude<GameModeId, 'quote'>) => void;
   onOpenStats: () => void;
@@ -25,6 +26,7 @@ export function QuoteVictoryCard({
   cycleNumber,
   tries,
   countdown,
+  solveRank = null,
   guessesChronological,
   onPlayOtherMode,
   onOpenStats,
@@ -123,6 +125,11 @@ export function QuoteVictoryCard({
           <p className="mt-1.5 text-[13px] font-medium text-[#E2C08D]/90">
             {t.foundInGuesses(tries)}
           </p>
+          {solveRank ? (
+            <p className="mt-1.5 font-mono text-[11px] tracking-[0.14em] text-[#C8A97E]/75 uppercase">
+              {t.youAreSolveRank(solveRank)}
+            </p>
+          ) : null}
         </div>
 
         <div

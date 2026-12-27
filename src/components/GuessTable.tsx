@@ -82,18 +82,15 @@ export function GuessTable({
     <section aria-label="Guess comparison table" className="w-full">
       <div className="dune-scroll w-full overflow-x-auto pb-3">
         <div className="mx-auto w-fit px-3 sm:px-4">
-          {/* Continuous translucent header bar with wider outer ends while keeping exact column alignment */}
+          {/* Transparent floating column headers separated from cards by a single sand hairline */}
           <div
-            className={`${TABLE_GRID_CLASS} -mx-3 mb-2.5 rounded-[4px] border border-[#E2C08D]/22 bg-[#0D0A08]/72 px-3 py-2.5 backdrop-blur-md sm:-mx-4 sm:px-4`}
+            className={`${TABLE_GRID_CLASS} mb-3 border-b border-[#C8A97E]/30 pb-2`}
           >
             {columns.map((label) => (
               <div
                 key={label}
-                className="text-center text-[10px] font-semibold tracking-[0.15em] text-[#E2C08D]/90 uppercase sm:text-[11px]"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  textShadow: '0 1px 4px rgba(0, 0, 0, 0.85)',
-                }}
+                className="text-center text-[10px] font-medium tracking-[0.16em] text-[#F5E6D3]/90 uppercase drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] sm:text-[11px]"
+                style={{ fontFamily: 'var(--font-display)' }}
               >
                 {label}
               </div>

@@ -1,6 +1,7 @@
 # Dependencies & build
 node_modules/
 dist/
+.wrangler/
 *.local
 
 # Local image curation scratch folders & scripts

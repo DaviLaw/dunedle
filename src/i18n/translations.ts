@@ -83,6 +83,8 @@ export interface TranslationDict {
   todaysCharacterWas: string;
   todaysSpeakerWas: string;
   foundInGuesses: (tries: number) => string;
+  playersSolvedToday: (count: number) => string;
+  youAreSolveRank: (rank: number) => string;
   nextCharacterIn: string;
   nextQuoteIn: string;
   nextMode: string;
@@ -244,6 +246,12 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     todaysSpeakerWas: 'Spoken by:',
     foundInGuesses: (tries) =>
       `Found in ${tries} ${tries === 1 ? 'guess' : 'guesses'}`,
+    playersSolvedToday: (count) =>
+      count === 1
+        ? '1 player solved today'
+        : `${count.toLocaleString('en-US')} players solved today`,
+    youAreSolveRank: (rank) =>
+      `You are #${rank.toLocaleString('en-US')} to solve today`,
     nextCharacterIn: 'Next character in',
     nextQuoteIn: 'Next quote in',
     nextMode: 'Next Mode:',
@@ -414,6 +422,12 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     todaysSpeakerWas: 'Fala de:',
     foundInGuesses: (tries) =>
       `Acertou em ${tries} ${tries === 1 ? 'tentativa' : 'tentativas'}`,
+    playersSolvedToday: (count) =>
+      count === 1
+        ? '1 jogador resolveu hoje'
+        : `${count.toLocaleString('pt-BR')} jogadores resolveram hoje`,
+    youAreSolveRank: (rank) =>
+      `Você é o #${rank.toLocaleString('pt-BR')} a resolver hoje`,
     nextCharacterIn: 'Próximo personagem em',
     nextQuoteIn: 'Próxima fala em',
     nextMode: 'Próximo Modo:',

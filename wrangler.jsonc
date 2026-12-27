@@ -1,8 +1,18 @@
 {
   "name": "dunedle",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-17",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dunedle-stats",
+      "database_id": "e4947d8d-2edd-4b78-8b77-c005972e3360"
+    }
+  ]
 }

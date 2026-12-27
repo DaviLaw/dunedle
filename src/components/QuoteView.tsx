@@ -11,6 +11,8 @@ import type { GameModeId } from '../types/game';
 interface QuoteViewProps {
   cycleNumber: number;
   countdown: string;
+  globalSolveCount: number | null;
+  solveRank: number | null;
   onBackHome: () => void;
   onOpenHowToPlay: () => void;
   onOpenStats: () => void;
@@ -21,6 +23,8 @@ interface QuoteViewProps {
 export function QuoteView({
   cycleNumber,
   countdown,
+  globalSolveCount,
+  solveRank,
   onBackHome,
   onOpenHowToPlay,
   onOpenStats,
@@ -58,6 +62,12 @@ export function QuoteView({
       />
 
       <main className="mt-4 flex flex-1 flex-col gap-5">
+        {globalSolveCount !== null ? (
+          <p className="text-center font-mono text-[11px] tracking-[0.14em] text-[#C8A97E]/75 uppercase">
+            {t.playersSolvedToday(globalSolveCount)}
+          </p>
+        ) : null}
+
         {/* Daily Quote Monolithic Display Card */}
         <section
           aria-label="Daily Dune quote"
@@ -82,6 +92,7 @@ export function QuoteView({
             cycleNumber={cycleNumber}
             tries={totalTries}
             countdown={countdown}
+            solveRank={solveRank}
             guessesChronological={guessesChronological}
             onPlayOtherMode={(modeId) => onSelectMode(modeId)}
             onOpenStats={onOpenStats}

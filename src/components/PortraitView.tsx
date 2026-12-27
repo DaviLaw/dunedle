@@ -1,4 +1,5 @@
 import { Check, X } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { ClassicHeader } from './ClassicHeader';
 import { PixelatedPortraitCanvas } from './PixelatedPortraitCanvas';
 import { CharacterSearch } from './CharacterSearch';
@@ -12,6 +13,8 @@ import type { GameModeId } from '../types/game';
 interface PortraitViewProps {
   cycleNumber: number;
   countdown: string;
+  globalSolveCount: number | null;
+  solveRank: number | null;
   onBackHome: () => void;
   onOpenHowToPlay: () => void;
   onOpenStats: () => void;
@@ -22,12 +25,15 @@ interface PortraitViewProps {
 export function PortraitView({
   cycleNumber,
   countdown,
+  globalSolveCount,
+  solveRank,
   onBackHome,
   onOpenHowToPlay,
   onOpenStats,
   onSelectMode,
   onRecordWin,
 }: PortraitViewProps) {
+  const { t } = useLanguage();
   const {
     target,
     won,
@@ -57,6 +63,12 @@ export function PortraitView({
       />
 
       <main className="mt-4 flex flex-1 flex-col gap-5">
+        {globalSolveCount !== null ? (
+          <p className="text-center font-mono text-[11px] tracking-[0.14em] text-[#C8A97E]/75 uppercase">
+            {t.playersSolvedToday(globalSolveCount)}
+          </p>
+        ) : null}
+
         {/* Pixelated Portrait Canvas + Telemetry Bar (snaps to sharp full-res on win) */}
         <PixelatedPortraitCanvas
           imageSrc={target.image}
@@ -71,6 +83,7 @@ export function PortraitView({
             cycleNumber={cycleNumber}
             tries={totalTries}
             countdown={countdown}
+            solveRank={solveRank}
             guessesChronological={guessesChronological}
             onPlayOtherMode={(modeId) => onSelectMode(modeId)}
             onOpenStats={onOpenStats}

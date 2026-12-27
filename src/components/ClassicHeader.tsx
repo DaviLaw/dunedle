@@ -86,32 +86,30 @@ export function ClassicHeader({
         <LanguageToggle variant="minimal" align="center" />
       </nav>
 
-      {/* Quick mode switcher bar */}
+      {/* Clean minimalist text mode tabs — no pill container */}
       <nav
         aria-label="Mode selector"
-        className="mt-3 flex items-center justify-center"
+        className="mt-4 flex items-center justify-center gap-7 sm:gap-9"
       >
-        <div className="inline-flex items-center gap-1 rounded-full border border-[#E2C08D]/18 bg-black/45 p-1 backdrop-blur-md">
-          {modeTabs.map((tab) => {
-            const isActive = tab.id === activeMode;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSelectMode(tab.id)}
-                aria-current={isActive ? 'page' : undefined}
-                className={`cursor-pointer rounded-full px-3.5 py-1 text-[10.5px] font-semibold tracking-[0.18em] uppercase transition-all ${
-                  isActive
-                    ? 'border border-[#38BDF8]/45 bg-[#38BDF8]/15 text-[#BAE6FD] shadow-[0_0_12px_-3px_rgba(56,189,248,0.45)]'
-                    : 'border border-transparent text-[#E2C08D]/65 hover:text-[#F4D8A8]'
-                }`}
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        {modeTabs.map((tab) => {
+          const isActive = tab.id === activeMode;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => onSelectMode(tab.id)}
+              aria-current={isActive ? 'page' : undefined}
+              className={`cursor-pointer border-b-[1.5px] px-1.5 pb-1.5 text-xs font-medium tracking-[0.2em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4A359]/70 ${
+                isActive
+                  ? 'border-[#D4A359] text-[#F5E6D3]'
+                  : 'border-transparent text-[#C8A97E]/55 hover:text-[#C8A97E]'
+              }`}
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </nav>
     </header>
   );

@@ -5,7 +5,7 @@ import {
   useState,
   type KeyboardEvent,
 } from 'react';
-import { CornerDownLeft, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { DUNE_CHARACTERS, type DuneCharacter } from '../data/characters';
 import { normalizeSearchText } from '../utils/classicGame';
@@ -152,65 +152,46 @@ export function CharacterSearch({
   const showDropdown = isOpen && !disabled && query.trim().length > 0;
 
   return (
-    <div ref={containerRef} className="relative z-30 mx-auto w-full max-w-[285px]">
-      {/* Chamfered brutalist search bar */}
-      <div className="dune-monolith-shell dune-monolith-shell--primary p-[1px]">
-        <div className="dune-monolith-surface dune-monolith-surface--primary relative flex items-center gap-2 px-3 py-2 backdrop-blur-md">
-          <Search
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 text-[#E2C08D]/70"
-          />
-          <input
-            ref={inputRef}
-            type="text"
-            role="combobox"
-            aria-expanded={showDropdown}
-            aria-controls="dunedle-character-listbox"
-            aria-autocomplete="list"
-            aria-label={t.searchPlaceholder}
-            disabled={disabled}
-            value={query}
-            onFocus={() => setIsOpen(true)}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setIsOpen(true);
-            }}
-            onKeyDown={handleKeyDown}
-            placeholder={disabled ? t.searchCompleted : t.searchPlaceholder}
-            className="min-w-0 flex-1 bg-transparent text-[13px] text-[#F8E7BF] placeholder:text-[#E2C08D]/45 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-          />
+    <div ref={containerRef} className="relative z-30 mx-auto w-full max-w-[305px]">
+      {/* Clean straight-edged rectangular search input */}
+      <div className="relative flex items-center gap-2.5 rounded-[2px] border border-[#C8A97E]/30 bg-[#120F0C]/75 px-3.5 py-2.5 backdrop-blur-sm transition-colors focus-within:border-[#D4A359]/80">
+        <Search
+          aria-hidden="true"
+          className="h-4 w-4 shrink-0 text-[#C8A97E]/65"
+        />
+        <input
+          ref={inputRef}
+          type="text"
+          role="combobox"
+          aria-expanded={showDropdown}
+          aria-controls="dunedle-character-listbox"
+          aria-autocomplete="list"
+          aria-label={t.searchPlaceholder}
+          disabled={disabled}
+          value={query}
+          onFocus={() => setIsOpen(true)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setIsOpen(true);
+          }}
+          onKeyDown={handleKeyDown}
+          placeholder={disabled ? t.searchCompleted : t.searchPlaceholder}
+          className="min-w-0 flex-1 bg-transparent text-[13px] text-[#F5E6D3] placeholder:text-[#C8A97E]/45 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        />
 
-          {query && !disabled ? (
-            <button
-              type="button"
-              onClick={() => {
-                setQuery('');
-                inputRef.current?.focus();
-              }}
-              aria-label={t.clearSearch}
-              className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#E2C08D]/55 transition-colors hover:bg-white/10 hover:text-[#F8E7BF]"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          ) : null}
-
+        {query && !disabled ? (
           <button
             type="button"
-            disabled={disabled || matches.length === 0 || !query.trim()}
             onClick={() => {
-              if (matches.length > 0) {
-                commitCharacter(
-                  matches[Math.min(activeIndex, matches.length - 1)].character
-                );
-              }
+              setQuery('');
+              inputRef.current?.focus();
             }}
-            aria-label={t.submitGuess}
-            title={t.submitGuess}
-            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[#38BDF8]/45 bg-[#38BDF8]/15 text-[#BAE6FD] transition-all hover:bg-[#38BDF8]/25 disabled:cursor-not-allowed disabled:border-[#E2C08D]/15 disabled:bg-white/[0.04] disabled:text-[#E2C08D]/35"
+            aria-label={t.clearSearch}
+            className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center text-[#C8A97E]/55 transition-colors hover:text-[#F5E6D3]"
           >
-            <CornerDownLeft className="h-3.5 w-3.5" />
+            <X className="h-3.5 w-3.5" />
           </button>
-        </div>
+        ) : null}
       </div>
 
       {/* Autocomplete dropdown — instant 1-click / 1-tap submission */}
@@ -218,7 +199,7 @@ export function CharacterSearch({
         <div
           id="dunedle-character-listbox"
           role="listbox"
-          className="absolute inset-x-0 top-[calc(100%+6px)] max-h-64 overflow-y-auto rounded-sm border border-[#E2C08D]/30 bg-[#100C09]/95 py-1 shadow-[0_20px_48px_-10px_rgba(0,0,0,0.92)] backdrop-blur-xl"
+          className="absolute inset-x-0 top-[calc(100%+6px)] max-h-64 overflow-y-auto rounded-[2px] border border-[#C8A97E]/30 bg-[#100C09]/95 py-1 shadow-[0_20px_48px_-10px_rgba(0,0,0,0.92)] backdrop-blur-xl"
         >
           {matches.length === 0 ? (
             <div className="px-4 py-3 text-center text-xs text-[#E2C08D]/55">

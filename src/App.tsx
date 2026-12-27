@@ -16,6 +16,7 @@ import { useLanguage } from './context/LanguageContext';
 import { GAME_MODES } from './data/modes';
 import { useUtcCountdown } from './hooks/useUtcCountdown';
 import { useDunedleStats } from './hooks/useDunedleStats';
+import { useGlobalSolves } from './hooks/useGlobalSolves';
 import type { GameModeId, ModalType } from './types/game';
 
 type ActiveScreen = 'home' | 'classic' | 'quote' | 'portrait';
@@ -24,6 +25,8 @@ export function App() {
   const { t } = useLanguage();
   const { formatted: countdown, cycleNumber } = useUtcCountdown();
   const { stats, recordModeWin } = useDunedleStats();
+  const { counts: globalSolves, ranks: solveRanks, reportModeSolve } =
+    useGlobalSolves();
   const [screen, setScreen] = useState<ActiveScreen>('home');
   const [activeModal, setActiveModal] = useState<ModalType>(null);
   const [classicRulesOpen, setClassicRulesOpen] = useState(false);
@@ -38,22 +41,25 @@ export function App() {
   const handleRecordClassicWin = useCallback(
     (tries: number) => {
       recordModeWin('classic', tries);
+      void reportModeSolve('classic');
     },
-    [recordModeWin]
+    [recordModeWin, reportModeSolve]
   );
 
   const handleRecordQuoteWin = useCallback(
     (tries: number) => {
       recordModeWin('quote', tries);
+      void reportModeSolve('quote');
     },
-    [recordModeWin]
+    [recordModeWin, reportModeSolve]
   );
 
   const handleRecordPortraitWin = useCallback(
     (tries: number) => {
       recordModeWin('portrait', tries);
+      void reportModeSolve('portrait');
     },
-    [recordModeWin]
+    [recordModeWin, reportModeSolve]
   );
 
   return (
@@ -65,6 +71,8 @@ export function App() {
         <ClassicView
           cycleNumber={cycleNumber}
           countdown={countdown}
+          globalSolveCount={globalSolves.classic}
+          solveRank={solveRanks.classic}
           onBackHome={() => setScreen('home')}
           onOpenHowToPlay={() => setClassicRulesOpen(true)}
           onOpenStats={() => setActiveModal('stats')}
@@ -75,6 +83,8 @@ export function App() {
         <QuoteView
           cycleNumber={cycleNumber}
           countdown={countdown}
+          globalSolveCount={globalSolves.quote}
+          solveRank={solveRanks.quote}
           onBackHome={() => setScreen('home')}
           onOpenHowToPlay={() => setQuoteRulesOpen(true)}
           onOpenStats={() => setActiveModal('stats')}
@@ -85,6 +95,8 @@ export function App() {
         <PortraitView
           cycleNumber={cycleNumber}
           countdown={countdown}
+          globalSolveCount={globalSolves.portrait}
+          solveRank={solveRanks.portrait}
           onBackHome={() => setScreen('home')}
           onOpenHowToPlay={() => setPortraitRulesOpen(true)}
           onOpenStats={() => setActiveModal('stats')}
