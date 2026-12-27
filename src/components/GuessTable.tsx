@@ -1,4 +1,3 @@
-import { ArrowDown, ArrowUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import type { FirstAppearanceOrder } from '../data/characters';
 import type { Language, TranslationDict } from '../i18n/translations';
@@ -202,7 +201,7 @@ export function GuessTable({
                       : t.statusDeceased}
                   </div>
 
-                  {/* First Debut with chronological release arrows (Part One -> Part Two -> Prophecy) */}
+                  {/* First Debut with LOTRDLE-style solid background direction arrow */}
                   <div
                     style={isNew ? { animationDelay: '2475ms' } : undefined}
                     title={
@@ -214,27 +213,32 @@ export function GuessTable({
                             ? t.colorGreenTitle
                             : t.debutBookOnly
                     }
-                    className={`${animClass} flex min-h-[84px] flex-col items-center justify-center rounded-[4px] border px-1.5 py-2 text-center text-[11.5px] leading-tight font-semibold sm:min-h-[96px] sm:text-[13px] ${getCellToneClasses(
+                    className={`${animClass} relative flex min-h-[84px] items-center justify-center overflow-hidden rounded-[4px] border px-1.5 py-2 text-center text-[11.5px] leading-tight font-semibold sm:min-h-[96px] sm:text-[13px] ${getCellToneClasses(
                       ev.firstAppearance.match
                     )}`}
                   >
-                    <div className="flex items-center gap-1">
-                      <span>
-                        {localizeAppearance(ev.character.firstAppearance, t)}
-                      </span>
-                      {ev.firstAppearance.direction === 'up' ? (
-                        <ArrowUp className="h-4 w-4 shrink-0 stroke-[2.5]" />
-                      ) : ev.firstAppearance.direction === 'down' ? (
-                        <ArrowDown className="h-4 w-4 shrink-0 stroke-[2.5]" />
-                      ) : null}
-                    </div>
-                    {ev.firstAppearance.direction ? (
-                      <span className="mt-0.5 text-[10px] font-semibold tracking-wider uppercase opacity-85">
-                        {ev.firstAppearance.direction === 'up'
-                          ? t.arrowLater
-                          : t.arrowEarlier}
-                      </span>
+                    {ev.firstAppearance.match !== 'exact' &&
+                    ev.firstAppearance.direction ? (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                      >
+                        <svg
+                          viewBox="0 0 64 64"
+                          className="h-14 w-14 fill-black/45 sm:h-16 sm:w-16"
+                        >
+                          {ev.firstAppearance.direction === 'up' ? (
+                            <path d="M32 6L56 30H42V58H22V30H8L32 6Z" />
+                          ) : (
+                            <path d="M32 58L8 34H22V6H42V34H56L32 58Z" />
+                          )}
+                        </svg>
+                      </div>
                     ) : null}
+
+                    <span className="relative z-10 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                      {localizeAppearance(ev.character.firstAppearance, t)}
+                    </span>
                   </div>
                 </div>
               );

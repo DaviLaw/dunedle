@@ -14,18 +14,25 @@ interface ParticleSpec {
 }
 
 const DUST_PARTICLES: ParticleSpec[] = [
-  { id: 1, left: '12%', top: '76%', size: 2.2, dx: '34px', dy: '-72px', dur: '10.1s', delay: '-1.2s', opacity: 0.44 },
-  { id: 2, left: '24%', top: '58%', size: 1.6, dx: '48px', dy: '-54px', dur: '13s', delay: '-5.3s', opacity: 0.34 },
-  { id: 3, left: '36%', top: '80%', size: 2.3, dx: '28px', dy: '-84px', dur: '11.3s', delay: '-3s', opacity: 0.4 },
-  { id: 4, left: '52%', top: '66%', size: 1.8, dx: '52px', dy: '-48px', dur: '14.2s', delay: '-7.7s', opacity: 0.38 },
-  { id: 5, left: '68%', top: '78%', size: 2.2, dx: '36px', dy: '-70px', dur: '9.5s', delay: '-2.4s', opacity: 0.46 },
-  { id: 6, left: '82%', top: '62%', size: 1.7, dx: '26px', dy: '-62px', dur: '12.4s', delay: '-6.5s', opacity: 0.36 },
-  { id: 7, left: '18%', top: '34%', size: 1.5, dx: '40px', dy: '-38px', dur: '14.8s', delay: '-4.1s', opacity: 0.28 },
-  { id: 8, left: '76%', top: '32%', size: 2.0, dx: '32px', dy: '-44px', dur: '11.9s', delay: '-8.9s', opacity: 0.32 },
-  { id: 9, left: '44%', top: '44%', size: 1.6, dx: '44px', dy: '-40px', dur: '13.6s', delay: '-1.8s', opacity: 0.3 },
-  { id: 10, left: '90%', top: '82%', size: 2.1, dx: '24px', dy: '-66px', dur: '10.7s', delay: '-4.7s', opacity: 0.42 },
-  { id: 11, left: '8%', top: '48%', size: 1.8, dx: '38px', dy: '-52px', dur: '12.4s', delay: '-3.6s', opacity: 0.35 },
-  { id: 12, left: '60%', top: '86%', size: 2.0, dx: '30px', dy: '-74px', dur: '11.3s', delay: '-8.3s', opacity: 0.4 },
+  { id: 1, left: '12%', top: '76%', size: 2.2, dx: '34px', dy: '-72px', dur: '8.6s', delay: '-1.0s', opacity: 0.44 },
+  { id: 2, left: '24%', top: '58%', size: 1.6, dx: '48px', dy: '-54px', dur: '11.0s', delay: '-4.5s', opacity: 0.34 },
+  { id: 3, left: '36%', top: '80%', size: 2.3, dx: '28px', dy: '-84px', dur: '9.6s', delay: '-2.5s', opacity: 0.4 },
+  { id: 4, left: '52%', top: '66%', size: 1.8, dx: '52px', dy: '-48px', dur: '12.0s', delay: '-6.5s', opacity: 0.38 },
+  { id: 5, left: '68%', top: '78%', size: 2.2, dx: '36px', dy: '-70px', dur: '8.1s', delay: '-2.0s', opacity: 0.46 },
+  { id: 6, left: '82%', top: '62%', size: 1.7, dx: '26px', dy: '-62px', dur: '10.5s', delay: '-5.5s', opacity: 0.36 },
+  { id: 7, left: '18%', top: '34%', size: 1.5, dx: '40px', dy: '-38px', dur: '12.5s', delay: '-3.5s', opacity: 0.28 },
+  { id: 8, left: '76%', top: '32%', size: 2.0, dx: '32px', dy: '-44px', dur: '10.1s', delay: '-7.5s', opacity: 0.32 },
+  { id: 9, left: '44%', top: '44%', size: 1.6, dx: '44px', dy: '-40px', dur: '11.5s', delay: '-1.5s', opacity: 0.3 },
+  { id: 10, left: '90%', top: '82%', size: 2.1, dx: '24px', dy: '-66px', dur: '9.1s', delay: '-4.0s', opacity: 0.42 },
+  { id: 11, left: '8%', top: '48%', size: 1.8, dx: '38px', dy: '-52px', dur: '10.5s', delay: '-3.1s', opacity: 0.35 },
+  { id: 12, left: '60%', top: '86%', size: 2.0, dx: '30px', dy: '-74px', dur: '9.6s', delay: '-7.0s', opacity: 0.4 },
+  { id: 13, left: '5%', top: '88%', size: 1.9, dx: '42px', dy: '-68px', dur: '8.8s', delay: '-2.2s', opacity: 0.41 },
+  { id: 14, left: '29%', top: '72%', size: 1.7, dx: '36px', dy: '-60px', dur: '10.2s', delay: '-5.9s', opacity: 0.37 },
+  { id: 15, left: '48%', top: '84%', size: 2.1, dx: '32px', dy: '-78px', dur: '8.4s', delay: '-3.8s', opacity: 0.43 },
+  { id: 16, left: '63%', top: '50%', size: 1.6, dx: '46px', dy: '-46px', dur: '11.8s', delay: '-0.8s', opacity: 0.33 },
+  { id: 17, left: '86%', top: '42%', size: 1.8, dx: '28px', dy: '-50px', dur: '10.8s', delay: '-6.2s', opacity: 0.31 },
+  { id: 18, left: '94%', top: '68%', size: 2.0, dx: '22px', dy: '-64px', dur: '9.3s', delay: '-4.9s', opacity: 0.39 },
+  { id: 19, left: '34%', top: '28%', size: 1.5, dx: '38px', dy: '-36px', dur: '12.2s', delay: '-8.1s', opacity: 0.29 },
 ];
 
 export function ArrakisBackdrop() {

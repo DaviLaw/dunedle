@@ -31,7 +31,7 @@ export function HeroHeader({ onOpenModal }: HeroHeaderProps) {
         {/* Soft wide ambient amber haze behind the eclipse */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[-18px] left-1/2 z-0 h-40 w-[300px] -translate-x-1/2 rounded-full blur-3xl select-none sm:bottom-[-22px] sm:h-48 sm:w-[360px]"
+          className="pointer-events-none absolute bottom-[-18px] left-1/2 z-0 h-44 w-[340px] -translate-x-1/2 rounded-full blur-3xl select-none sm:bottom-[-24px] sm:h-52 sm:w-[440px]"
           style={{
             background:
               'radial-gradient(ellipse at center, rgba(229, 154, 60, 0.16) 0%, rgba(180, 95, 25, 0.08) 48%, rgba(9, 8, 7, 0) 76%)',
@@ -41,7 +41,7 @@ export function HeroHeader({ onOpenModal }: HeroHeaderProps) {
         {/* Dark obsidian solar eclipse disc positioned behind the logo */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[-3px] left-1/2 z-0 h-[126px] w-[126px] -translate-x-1/2 rounded-full border border-[#D8A866]/50 shadow-[0_0_36px_6px_rgba(216,154,72,0.16),0_0_72px_16px_rgba(165,92,30,0.1)] select-none sm:bottom-[-4px] sm:h-[148px] sm:w-[148px]"
+          className="pointer-events-none absolute bottom-[-4px] left-1/2 z-0 h-[138px] w-[138px] -translate-x-1/2 rounded-full border border-[#D8A866]/50 shadow-[0_0_36px_6px_rgba(216,154,72,0.16),0_0_72px_16px_rgba(165,92,30,0.1)] select-none sm:bottom-[-5px] sm:h-[166px] sm:w-[166px]"
           style={{
             background:
               'radial-gradient(circle at 50% 45%, rgba(26, 19, 13, 0.82) 0%, rgba(18, 13, 9, 0.88) 72%, rgba(28, 19, 11, 0.9) 100%)',
@@ -49,14 +49,14 @@ export function HeroHeader({ onOpenModal }: HeroHeaderProps) {
         />
 
         {/* Monumental transparent DUNEDLE logo */}
-        <h1 className="relative z-10 w-full">
+        <h1 className="relative z-10 flex w-full justify-center">
           <img
             src={dunedleLogo}
             alt="DUNEDLE"
             width={1024}
             height={136}
             decoding="async"
-            className="mx-auto h-auto w-full max-w-[300px] object-contain drop-shadow-[0_2px_14px_rgba(229,154,60,0.24)] select-none sm:max-w-[350px]"
+            className="h-auto w-[340px] max-w-[90vw] shrink-0 object-contain drop-shadow-[0_2px_16px_rgba(229,154,60,0.26)] select-none sm:w-[430px] sm:max-w-none md:w-[460px]"
           />
         </h1>
       </div>
